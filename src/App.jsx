@@ -1,11 +1,11 @@
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./src/pages/Home";
-import Products from "./src/pages/Products";
-import About from "./src/pages/About";
-import Contact from "./src/pages/Contact";
-import Cart from "./src/pages/Cart";
-import Navbar from "./src/components/Navbar";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Cart from "./pages/Cart";
+import Navbar from "./components/Navbar";
 const App = () => {
   return (
     <BrowserRouter>
