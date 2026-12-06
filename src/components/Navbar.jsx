@@ -1,10 +1,9 @@
-import React from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { MapPin } from 'lucide-react'
-import { FaCaretDown } from 'react-icons/fa';
-import {  IoCartOutline } from 'react-icons/io5';
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
-
+import React from "react";
+import { Link, NavLink } from "react-router-dom";
+import { MapPin } from "lucide-react";
+import { FaCaretDown } from "react-icons/fa";
+import { IoCartOutline } from "react-icons/io5";
+import { Show, SignInButton, UserButton } from "@clerk/react";
 
 const Navbar = () => {
   const location = false;
@@ -28,7 +27,7 @@ const Navbar = () => {
         </div>
         {/* menu section */}
 
-        <nav className="flex gap-7  items-center">
+        <nav className="flex gap-10  items-center">
           <ul className="flex gap-7 items-center text-xl font-semibold">
             <NavLink
               to={"/"}
@@ -71,11 +70,18 @@ const Navbar = () => {
               0
             </span>
           </Link>
-          <div>
+
+          {/* Authentication Section */}
+
+          <div className="hidden md:block ml-4">
             <Show when="signed-out">
-              <SignInButton />
-              <SignUpButton />
+              <SignInButton>
+                <button className="bg-red-500 text-white px-4 py-2 rounded-md cursor-pointer hover:bg-red-600">
+                  Sign In
+                </button>
+              </SignInButton>
             </Show>
+
             <Show when="signed-in">
               <UserButton />
             </Show>
@@ -84,5 +90,5 @@ const Navbar = () => {
       </div>
     </div>
   );
-}
-export default Navbar
+};
+export default Navbar;
