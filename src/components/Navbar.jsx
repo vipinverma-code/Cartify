@@ -2,7 +2,7 @@ import React from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
 import { FaCaretDown } from 'react-icons/fa';
-import { IoCart, IoCartOutline } from 'react-icons/io5';
+import {  IoCartOutline } from 'react-icons/io5';
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 
 
@@ -71,7 +71,6 @@ const Navbar = () => {
               0
             </span>
           </Link>
-
           <div>
             <Show when="signed-out">
               <SignInButton />
@@ -86,5 +85,4 @@ const Navbar = () => {
     </div>
   );
 }
-
 export default Navbar
