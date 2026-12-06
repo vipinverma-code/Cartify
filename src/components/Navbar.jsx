@@ -2,6 +2,9 @@ import React from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
 import { FaCaretDown } from 'react-icons/fa';
+import { IoCart, IoCartOutline } from 'react-icons/io5';
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
+
 
 const Navbar = () => {
   const location = false;
@@ -25,29 +28,59 @@ const Navbar = () => {
         </div>
         {/* menu section */}
 
-        <nav>
+        <nav className="flex gap-7  items-center">
           <ul className="flex gap-7 items-center text-xl font-semibold">
-            <NavLink to={"/"} className={({isActive})=> `${isActive ? "border-b-3 transition-all border-red-500":"text-black"} cursor-pointer`}>
+            <NavLink
+              to={"/"}
+              className={({ isActive }) =>
+                `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`
+              }
+            >
               <li>Home</li>
             </NavLink>
 
-            <NavLink to={"/products"}
-            className={({isActive})=> `${isActive ? "border-b-3 transition-all border-red-500":"text-black"} cursor-pointer`}>
+            <NavLink
+              to={"/products"}
+              className={({ isActive }) =>
+                `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`
+              }
+            >
               <li>Products</li>
             </NavLink>
 
-            <NavLink to={"/about"}
-             className={({isActive})=> `${isActive ? "border-b-3 transition-all border-red-500":"text-black"} cursor-pointer`}
+            <NavLink
+              to={"/about"}
+              className={({ isActive }) =>
+                `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`
+              }
             >
               <li>About</li>
             </NavLink>
-            <NavLink to={"/contact"}
-             className={({isActive})=> `${isActive ? "border-b-3 transition-all border-red-500":"text-black"} cursor-pointer`}>
+            <NavLink
+              to={"/contact"}
+              className={({ isActive }) =>
+                `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`
+              }
+            >
               <li>Contact</li>
             </NavLink>
-
-           
           </ul>
+          <Link to={"/cart"} className="relative">
+            <IoCartOutline className="h-7 w-7" />
+            <span className="bg-red-500 px-2 rounded-full absolute -top-3 -right-3 text-white">
+              0
+            </span>
+          </Link>
+
+          <div>
+            <Show when="signed-out">
+              <SignInButton />
+              <SignUpButton />
+            </Show>
+            <Show when="signed-in">
+              <UserButton />
+            </Show>
+          </div>
         </nav>
       </div>
     </div>
