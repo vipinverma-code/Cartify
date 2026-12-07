@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
@@ -8,6 +8,8 @@ import Cart from "./pages/Cart";
 import Navbar from "./components/Navbar";
 import axios from 'axios'
 const App = () => {
+  const [location, setLocation] = useState()
+  const [openDrowpdown, setOpenDropdown] =useState(false)
   const getLocation = async ()=>{
     navigator.geolocation.getCurrentPosition(async pos => {
       const {latitude, longitude}= pos.coords
@@ -17,7 +19,12 @@ const App = () => {
       const url = `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
       try{
         const location = await axios.get(url)
-        console.log(location);
+        // console.log(location);
+        const exactLocation = location.data.address
+        setLocation(exactLocation)
+        setOpenDropdown(false)
+        // console.log(exactLocation)
+
 
         } catch (error){
           console.log(error);
@@ -33,7 +40,7 @@ const App = () => {
   },[])
   return (
     <BrowserRouter>
-      <Navbar />
+      <Navbar location={location} getLocation={getLocation} openDrowpdown ={openDrowpdown} setOpenDropdown={setOpenDropdown}/>
       <Routes>
         <Route path="/" element={<Home />}>
           {" "}
@@ -41,7 +48,11 @@ const App = () => {
         <Route path="/products" element={<Products />}></Route>
         <Route path="/about" element={<About />}></Route>
         <Route path="/contact" element={<Contact />}></Route>
-        <Route path="/cart" element={<Cart />}></Route>
+        <Route path="/cart" element={<ProtectedRoute>
+        <Cart location={location} getLocation={getLocation}
+        />
+        </ProtectedRoute>}>
+        </Route>
       </Routes>
     </BrowserRouter>
   );
