@@ -9,7 +9,7 @@ import Navbar from "./components/Navbar";
 import axios from 'axios'
 const App = () => {
   const [location, setLocation] = useState()
-  const [openDrowpdown, setOpenDropdown] =useState(false)
+  const [openDropdown, setOpenDropdown] =useState(false)
   const getLocation = async ()=>{
     navigator.geolocation.getCurrentPosition(async pos => {
       const {latitude, longitude}= pos.coords
@@ -40,7 +40,7 @@ const App = () => {
   },[])
   return (
     <BrowserRouter>
-      <Navbar location={location} getLocation={getLocation} openDrowpdown ={openDrowpdown} setOpenDropdown={setOpenDropdown}/>
+      <Navbar location={location} getLocation={getLocation} openDropdown={openDropdown} setOpenDropdown={setOpenDropdown}/>
       <Routes>
         <Route path="/" element={<Home />}>
           {" "}
@@ -48,10 +48,7 @@ const App = () => {
         <Route path="/products" element={<Products />}></Route>
         <Route path="/about" element={<About />}></Route>
         <Route path="/contact" element={<Contact />}></Route>
-        <Route path="/cart" element={<ProtectedRoute>
-        <Cart location={location} getLocation={getLocation}
-        />
-        </ProtectedRoute>}>
+        <Route path="/cart" element={<Cart/>}>
         </Route>
       </Routes>
     </BrowserRouter>
