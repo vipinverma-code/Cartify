@@ -2,11 +2,9 @@ import React, { useContext, useEffect } from "react";
 import { DataContext } from "../context/DataContext";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-
 import SlickSlider from "react-slick";
 
 const Slider = SlickSlider.default || SlickSlider;
-
 
 const Carousel = () => {
   const {data, fetchAllProducts } = useContext(DataContext);
@@ -16,19 +14,19 @@ const Carousel = () => {
   }, []);
 
   const settings = {
-    dots: true,
+    dots: false,
+    autoplay:true,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
   };
-
   return (
     <div>
       <Slider {...settings}>
         {
           data?.slice(0,7)?.map((item,index)=>{
-            return 
+            return(
             <div
               key={index}
               className="bg-gradient-to-r from-[#0f0c29] via-[#302b63] to-[#24243e] -z-10"
@@ -44,7 +42,8 @@ const Carousel = () => {
                   <img src={item.image} alt={item.title} className="rounded-full w-[550px] hover:scale-105 transition-all shadow-2xl shadow-red-400" />
                 </div>
               </div>
-            </div>;
+            </div>
+            )
           })
         }
         <div>
@@ -54,5 +53,4 @@ const Carousel = () => {
     </div>
   );
 };
-
 export default Carousel;
