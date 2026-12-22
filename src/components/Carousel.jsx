@@ -7,11 +7,10 @@ import "slick-carousel/slick/slick-theme.css";
 import SlickSlider from "react-slick";
 
 const Slider = SlickSlider.default || SlickSlider;
-console.log("Slider:", Slider);
-console.log("Slider type:", typeof Slider);
+
 
 const Carousel = () => {
-  const { fetchAllProducts } = useContext(DataContext);
+  const {data, fetchAllProducts } = useContext(DataContext);
 
   useEffect(() => {
     fetchAllProducts();
@@ -28,24 +27,30 @@ const Carousel = () => {
   return (
     <div>
       <Slider {...settings}>
+        {
+          data?.slice(0,7)?.map((item,index)=>{
+            return 
+            <div
+              key={index}
+              className="bg-gradient-to-r from-[#0f0c29] via-[#302b63] to-[#24243e] -z-10"
+            >
+              <div className="flex gap-10 justify-center h-[600px] items-center px-4">
+                <div className="space-y-6">
+                  <h3 className="text-red-500 font-semibold font-sans text-sm">Powering Your World with the best in Electronics.</h3>
+                  <h1 className="text-4xl font-bold uppercase line-clamp-3 md:w-[500px] text-white">{item.title}</h1>
+                  <p className="md-w-[500px] line-clamp-3 text-gray-400 pr-7">{item.description}</p>
+                  <button className="bg-gradient-to-r from-red-500 to-purple-500 md:w-[500px] text-white">Shop Now</button>
+                </div>
+              </div>
+            </div>;
+          })
+        }
         <div>
           <h3>1</h3>
         </div>
-        <div>
-          <h3>2</h3>
-        </div>
-        <div>
-          <h3>3</h3>
-        </div>
-        <div>
-          <h3>4</h3>
-        </div>
-        <div>
-          <h3>5</h3>
-        </div>
-        <div>
-          <h3>6</h3>
-        </div>
+   
+       
+    
       </Slider>
     </div>
   );

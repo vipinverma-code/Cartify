@@ -1,25 +1,26 @@
 import axios from "axios";
-import {createContext,useState} from "react";
+import { createContext, useState } from "react";
+
 export const DataContext = createContext(null);
 
-export const DataProvider =({children})=>{
-    const[data,setData] = useState()
-    // fetching all products from api
-    const fetchAllProducts = async()=>{
-        try{
+export const DataProvider = ({ children }) => {
+  const [data, setData] = useState([]);
 
-            const res = await axios.get("https://fakestoreapi.com/products");
-            console.log(res);
-            const productsData = res.data.products
-            setData(productsData)
+  // Fetching all products from API
+  const fetchAllProducts = async () => {
+    try {
+      const res = await axios.get("https://fakestoreapi.com/products");
 
-        } catch (error){
-            console.log(error);
-
-        }
+      const productsData = res.data;
+      setData(productsData);
+    } catch (error) {
+      console.log(error);
     }
-    return <DataContext.Provider value={{ data, setData,fetchAllProducts}}>
-        {children}
-        </DataContext.Provider>
-}
+  };
 
+  return (
+    <DataContext.Provider value={{ data, setData, fetchAllProducts }}>
+      {children}
+    </DataContext.Provider>
+  );
+};
