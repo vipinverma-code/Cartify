@@ -1,6 +1,5 @@
 import React, { useContext, useEffect } from "react";
 import { DataContext } from "../context/DataContext";
-
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -39,7 +38,10 @@ const Carousel = () => {
                   <h3 className="text-red-500 font-semibold font-sans text-sm">Powering Your World with the best in Electronics.</h3>
                   <h1 className="text-4xl font-bold uppercase line-clamp-3 md:w-[500px] text-white">{item.title}</h1>
                   <p className="md-w-[500px] line-clamp-3 text-gray-400 pr-7">{item.description}</p>
-                  <button className="bg-gradient-to-r from-red-500 to-purple-500 md:w-[500px] text-white">Shop Now</button>
+                  <button className="bg-gradient-to-r from-red-500 to-purple-500 md:w-[500px] text-white px-3 py rounded-md cursor-pointer mt-2 ">Shop Now</button>
+                </div>
+                <div>
+                  <img src={item.image} alt={item.title} className="rounded-full w-[550px] hover:scale-105 transition-all shadow-2xl shadow-red-400" />
                 </div>
               </div>
             </div>;
@@ -48,9 +50,6 @@ const Carousel = () => {
         <div>
           <h3>1</h3>
         </div>
-   
-       
-    
       </Slider>
     </div>
   );
