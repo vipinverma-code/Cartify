@@ -4,6 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import SlickSlider from "react-slick";
 
+
 const Slider = SlickSlider.default || SlickSlider;
 
 const Carousel = () => {
@@ -13,13 +14,21 @@ const Carousel = () => {
     fetchAllProducts();
   }, []);
 
-  const settings = {
+
+const SamplePrevArrow = (props) => {
+  const {className, style, onClick} = props;
+  return 
+}
+  var settings = {
     dots: false,
     autoplay:true,
+    autoplaySpeed:2000,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
+    nextArrow: <SampleNextArrow to="next"/>,
+    prevArrow: <SamplePrevArrow to="prev" />,
   };
   return (
     <div>
@@ -54,3 +63,5 @@ const Carousel = () => {
   );
 };
 export default Carousel;
+
+
