@@ -1,14 +1,82 @@
 @import "tailwindcss";
 
-/* clerk user button adjust */
-
+/* Clerk User Button */
 .cl-avatarBox {
-    width: 3rem;
-    height: 3rem;
+  width: 3rem;
+  height: 3rem;
 }
 
-.arrows{
-    height: 40px;
-    width: 40px;
-    margin: 1px;
+/* Carousel */
+.carousel-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-container .slick-list {
+  overflow: hidden;
+}
+
+.carousel-container .slick-track {
+  display: flex;
+}
+
+.carousel-container .slick-slide > div {
+  height: 100%;
+}
+
+/* Navigation Arrows */
+.carousel-container .carousel-arrow {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f53347;
+  color: white;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-container .carousel-arrow:hover {
+  background: #ffffff;
+  color: #f53347;
+}
+
+.carousel-container .carousel-arrow svg {
+  width: 23px;
+  height: 23px;
+}
+
+.carousel-container .carousel-prev {
+  left: 20px;
+}
+
+.carousel-container .carousel-next {
+  right: 20px;
+}
+
+/* Remove Slick's default arrow icons */
+.carousel-container .slick-prev:before,
+.carousel-container .slick-next:before {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .carousel-container .carousel-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .carousel-container .carousel-prev {
+    left: 5px;
+  }
+
+  .carousel-container .carousel-next {
+    right: 5px;
+  }
 }
