@@ -1,11 +1,10 @@
 import React, { useContext, useEffect } from "react";
 import { DataContext } from "../context/DataContext";
-
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-
 import SlickSlider from "react-slick";
 import { AiOutlineArrowLeft, AiOutlineArrowRight } from "react-icons/ai";
+import Category from "./Category";
 
 const Slider = SlickSlider.default || SlickSlider;
 
@@ -38,6 +37,9 @@ const SampleNextArrow = ({ className, style, onClick }) => {
     </button>
   );
 };
+
+
+
 
 const Carousel = () => {
   const { data, fetchAllProducts } = useContext(DataContext);
@@ -105,8 +107,8 @@ const Carousel = () => {
           </div>
         ))}
       </Slider>
+      <Category/>
     </section>
   );
 };
-
 export default Carousel;
